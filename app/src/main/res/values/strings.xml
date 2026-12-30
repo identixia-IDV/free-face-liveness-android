@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Face Liveness</string>
+    <string name="open_camera">Live camera</string>
+    <string name="open_gallery">Gallery photo</string>
+    <string name="intro">Check a face with the live camera, or pick a photo.</string>
+    <string name="analyzing">Checking the photo…</string>
+    <string name="switch_camera">Switch camera</string>
+
+    <string name="real">Real</string>
+    <string name="fake">Fake</string>
+    <string name="checking">Checking…</string>
+    <string name="verdict_with_score">%1$s · live score %2$d%%</string>
+    <string name="model_scores">Texture %1$d%% · Near %2$d%% · Wide %3$d%%</string>
+    <string name="photo_result">Face %1$d: %2$s · live score %3$d%%\n%4$s</string>
+    <string name="photo_low_quality">This score is less reliable: %1$s</string>
+
+    <string name="hint_no_face">Point the camera at a face</string>
+    <string name="hint_too_close">Move back and keep the whole face in view</string>
+    <string name="hint_too_small">Move closer</string>
+    <string name="hint_too_dark">Find a brighter place</string>
+    <string name="reason_too_close">the face fills or leaves the picture</string>
+    <string name="reason_too_small">the face is too small</string>
+    <string name="reason_too_dark">the face is too dark</string>
+
+    <string name="no_face_in_photo">No face found in this photo.</string>
+    <string name="error_photo">This photo could not be opened.</string>
+    <string name="error_engine">Liveness check failed. Restart the app and try again.</string>
+    <string name="error_camera">The camera could not be started.</string>
+    <string name="error_no_camera">This device has no camera.</string>
+    <string name="error_permission">Camera access is needed for the live check. Allow it in the app settings.</string>
+</resources>
