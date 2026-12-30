@@ -37,7 +37,7 @@ if (!aar.exists()) {
     def temp = File.createTempFile('sdk-', '.part', aar.parentFile)
     try {
         logger.lifecycle('Downloading identixia-face-liveness-android-1.0.0.aar from GitHub Releases')
-        def connection = new URI('https://github.com/identixia-IDV/face-liveness-android/releases/download/v1.0.0/identixia-face-liveness-android-1.0.0.aar').toURL().openConnection()
+        def connection = new URI('https://github.com/identixia-IDV/free-face-liveness-android/releases/download/v1.0.0/identixia-face-liveness-android-1.0.0.aar').toURL().openConnection()
         connection.connectTimeout = 30000
         connection.readTimeout = 120000
         connection.inputStream.withCloseable { input ->

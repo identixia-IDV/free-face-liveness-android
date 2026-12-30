@@ -1,6 +1,6 @@
 # Free Android Face Liveness Detection SDK
 
-[Download the Android AAR](https://github.com/identixia-IDV/face-liveness-android/releases/download/v1.0.0/identixia-face-liveness-android-1.0.0.aar) · [Demo project with SDK](https://github.com/identixia-IDV/face-liveness-android/releases/download/v1.0.0/face-liveness-android-demo-1.0.0.zip) · [SHA-256](https://github.com/identixia-IDV/face-liveness-android/releases/download/v1.0.0/SHA256SUMS.txt) · [Commercial Android Face SDK](https://github.com/identixia-IDV/identixia-face-android)
+[Download the Android AAR](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/v1.0.0/identixia-face-liveness-android-1.0.0.aar) · [Demo project with SDK](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/v1.0.0/face-liveness-android-demo-1.0.0.zip) · [SHA-256](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/v1.0.0/SHA256SUMS.txt) · [Commercial Android Face SDK](https://github.com/identixia-IDV/identixia-face-android)
 
 Use the camera to check for a live face or inspect a gallery image for signs of a print or screen replay. The Java demo shows a combined liveness score and three component scores. Video mode tracks results across frames.
 
@@ -18,8 +18,8 @@ Use the camera to check for a live face or inspect a gallery image for signs of 
 Download the **demo project with SDK** above and extract it, or clone this repository.
 
 ```sh
-git clone https://github.com/identixia-IDV/face-liveness-android.git
-cd face-liveness-android
+git clone https://github.com/identixia-IDV/free-face-liveness-android.git
+cd free-face-liveness-android
 ```
 
 Open the folder containing `settings.gradle` in Android Studio. Let Gradle sync, connect a supported device, select **app** and press **Run**. The clone downloads the pinned AAR from GitHub Releases on first sync and checks its SHA-256. The demo ZIP already includes it. Both need internet for uncached Android build dependencies.
@@ -45,7 +45,7 @@ Use consenting participants and delete test data after evaluation. Avoid using t
 
 ## Integrate the AAR
 
-Copy [identixia-face-liveness-android-1.0.0.aar](https://github.com/identixia-IDV/face-liveness-android/releases/download/v1.0.0/identixia-face-liveness-android-1.0.0.aar) into `app/libs/`. In your app module's Groovy `build.gradle`, keep the IXM assets uncompressed and select supported ABIs.
+Copy [identixia-face-liveness-android-1.0.0.aar](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/v1.0.0/identixia-face-liveness-android-1.0.0.aar) into `app/libs/`. In your app module's Groovy `build.gradle`, keep the IXM assets uncompressed and select supported ABIs.
 
 ```groovy
 android {
@@ -93,14 +93,14 @@ The two APIs run independently. Your application must decide how to handle captu
 
 ## Troubleshooting
 
-- **Download blocked or checksum mismatch** — Download the AAR manually from [v1.0.0](https://github.com/identixia-IDV/face-liveness-android/releases/tag/v1.0.0), verify the SHA-256 and put the file in `app/libs/`. Keep the original filename.
+- **Download blocked or checksum mismatch** — Download the AAR manually from [v1.0.0](https://github.com/identixia-IDV/free-face-liveness-android/releases/tag/v1.0.0), verify the SHA-256 and put the file in `app/libs/`. Keep the original filename.
 - **No matching ABI** — Check the device table above. A 32-bit Android system cannot load these libraries.
 - **No face detected** — Use an upright image, remove glare and keep the entire face in the frame.
 - **Model loading fails** — Keep all `assets/identixia/liveness/` entries in the APK. Use the AAR as shipped. Commercial models and grants are separate.
 
 ## More Identixia SDKs
 
-For a second free demo, try [Android face recognition](https://github.com/identixia-IDV/face-recognition-android). If you need recognition and liveness in one commercial integration, start with the [Android Full guide](https://docs.identixia.com/facesdk/products/android/android-full).
+For a second free demo, try [Android face recognition](https://github.com/identixia-IDV/free-face-recognition-android). If you need recognition and liveness in one commercial integration, start with the [Android Full guide](https://docs.identixia.com/facesdk/products/android/android-full).
 
 | Goal | Resources |
 | --- | --- |
