@@ -17,7 +17,7 @@ rootProject.name = "FaceLiveness-Android"
 include ':app'
 
 // Clones fetch the same pinned AAR that ships in the release ZIP.
-def aar = file("app/libs/identixia-face-liveness-android-1.0.0.aar")
+def aar = file("app/libs/identixia-face-liveness-android.aar")
 def expected = "05e9acefeda62a94ce9d157a11e40eac6585107b7f67887b5f8dfd3af8ecf5a0"
 def verify = { File source ->
     def sha = java.security.MessageDigest.getInstance('SHA-256')
@@ -28,16 +28,16 @@ def verify = { File source ->
         }
     }
     if (sha.digest().encodeHex().toString() != expected) {
-        throw new GradleException("Unexpected SDK checksum. Replace app/libs/identixia-face-liveness-android-1.0.0.aar with the v1.0.0 release AAR.")
+        throw new GradleException("Unexpected SDK checksum. Pull the latest source and replace app/libs/identixia-face-liveness-android.aar with the latest release AAR.")
     }
 }
 if (!aar.exists()) {
-    if (gradle.startParameter.offline) throw new GradleException("Run the first sync online or copy identixia-face-liveness-android-1.0.0.aar into app/libs/")
+    if (gradle.startParameter.offline) throw new GradleException("Run the first sync online or copy identixia-face-liveness-android.aar into app/libs/")
     aar.parentFile.mkdirs()
     def temp = File.createTempFile('sdk-', '.part', aar.parentFile)
     try {
-        logger.lifecycle('Downloading identixia-face-liveness-android-1.0.0.aar from GitHub Releases')
-        def connection = new URI('https://github.com/identixia-IDV/free-face-liveness-android/releases/download/v1.0.0/identixia-face-liveness-android-1.0.0.aar').toURL().openConnection()
+        logger.lifecycle('Downloading identixia-face-liveness-android.aar from GitHub Releases')
+        def connection = new URI('https://github.com/identixia-IDV/free-face-liveness-android/releases/download/latest/identixia-face-liveness-android.aar').toURL().openConnection()
         connection.connectTimeout = 30000
         connection.readTimeout = 120000
         connection.inputStream.withCloseable { input ->

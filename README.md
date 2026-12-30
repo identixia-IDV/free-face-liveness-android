@@ -1,6 +1,6 @@
 # Free Android Face Liveness Detection SDK
 
-[Download the Android AAR](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/v1.0.0/identixia-face-liveness-android-1.0.0.aar) · [Demo project with SDK](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/v1.0.0/face-liveness-android-demo-1.0.0.zip) · [SHA-256](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/v1.0.0/SHA256SUMS.txt) · [Commercial Android Face SDK](https://github.com/identixia-IDV/identixia-face-android)
+[Download the Android AAR](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/latest/identixia-face-liveness-android.aar) · [Demo project with SDK](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/latest/face-liveness-android-demo.zip) · [SHA-256](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/latest/SHA256SUMS.txt) · [Commercial Android Face SDK](https://github.com/identixia-IDV/identixia-face-android)
 
 Use the camera to check for a live face or inspect a gallery image for signs of a print or screen replay. The Java demo shows a combined liveness score and three component scores. Video mode tracks results across frames.
 
@@ -10,7 +10,7 @@ Use the camera to check for a live face or inspect a gallery image for signs of 
 | --- | --- |
 | Device | Android 7.0+ (API 24), ARM64 phone |
 | Build | Android Studio, JDK 17, Android SDK Platform 36 |
-| SDK | v1.0.0 · 12.7 MiB AAR · Java API callable from Kotlin |
+| SDK | 12.7 MiB AAR · Java API callable from Kotlin |
 | Demo | CameraX and photo picker · no NDK or CMake required |
 
 ## Run the demo
@@ -45,7 +45,7 @@ Use consenting participants and delete test data after evaluation. Avoid using t
 
 ## Integrate the AAR
 
-Copy [identixia-face-liveness-android-1.0.0.aar](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/v1.0.0/identixia-face-liveness-android-1.0.0.aar) into `app/libs/`. In your app module's Groovy `build.gradle`, keep the IXM assets uncompressed and select supported ABIs.
+Copy [identixia-face-liveness-android.aar](https://github.com/identixia-IDV/free-face-liveness-android/releases/download/latest/identixia-face-liveness-android.aar) into `app/libs/`. In your app module's Groovy `build.gradle`, keep the IXM assets uncompressed and select supported ABIs.
 
 ```groovy
 android {
@@ -56,7 +56,7 @@ android {
     androidResources { noCompress += ['ixm'] }
 }
 dependencies {
-    implementation files('libs/identixia-face-liveness-android-1.0.0.aar')
+    implementation files('libs/identixia-face-liveness-android.aar')
 }
 ```
 
@@ -77,7 +77,7 @@ See the [demo source](app/src/main/java) for image handling, threading and resul
 
 ## Using recognition and liveness together
 
-Both v1.0.0 AARs include the same ARM64 OpenMP library. Use Android API 26 or later and restrict the combined app to `arm64-v8a`. Merge the blocks below into your existing Android configuration to package one copy. If other libraries supply a different OpenMP build, resolve that version conflict first.
+Both free AARs include the same ARM64 OpenMP library. Use Android API 26 or later and restrict the combined app to `arm64-v8a`. Merge the blocks below into your existing Android configuration to package one copy. If other libraries supply a different OpenMP build, resolve that version conflict first.
 
 ```groovy
 android {
@@ -93,7 +93,7 @@ The two APIs run independently. Your application must decide how to handle captu
 
 ## Troubleshooting
 
-- **Download blocked or checksum mismatch** — Download the AAR manually from [v1.0.0](https://github.com/identixia-IDV/free-face-liveness-android/releases/tag/v1.0.0), verify the SHA-256 and put the file in `app/libs/`. Keep the original filename.
+- **Download blocked or checksum mismatch** — Pull the current source, then download the AAR from the [latest release](https://github.com/identixia-IDV/free-face-liveness-android/releases/tag/latest), verify the SHA-256 and put the file in `app/libs/`. Keep the original filename.
 - **No matching ABI** — Check the device table above. A 32-bit Android system cannot load these libraries.
 - **No face detected** — Use an upright image, remove glare and keep the entire face in the frame.
 - **Model loading fails** — Keep all `assets/identixia/liveness/` entries in the APK. Use the AAR as shipped. Commercial models and grants are separate.
